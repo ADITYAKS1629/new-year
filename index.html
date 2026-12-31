@@ -169,6 +169,55 @@
       color: var(--ink);
     }
 
+    /* Cosy Final Wish Page */
+    .cosy-panel {
+      margin-top: 34px;
+      background: linear-gradient(155deg, rgba(255, 250, 245, 0.92), rgba(255, 232, 241, 0.9));
+      border: 2px dashed rgba(184, 29, 92, 0.3);
+      border-radius: 30px;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 22px 46px rgba(130, 22, 66, 0.12);
+    }
+
+    .cosy-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(184, 29, 92, 0.1);
+      color: var(--rose);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cosy-note {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.04rem;
+      line-height: 1.95;
+      color: #461c2e;
+      white-space: pre-line;
+    }
+
+    .cosy-sign {
+      margin-top: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--rose);
+    }
+
+    .tiny-hearts {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      letter-spacing: 0.3em;
+      color: #d94a82;
+    }
+
     .status {
       margin-top: 12px;
       padding: 10px 14px;
@@ -177,15 +226,6 @@
       color: var(--rose);
       font-size: 0.88rem;
       display: none;
-    }
-
-    .sign {
-      margin-top: 22px;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.9rem;
-      color: var(--rose);
-      text-align: right;
     }
   </style>
 </head>
@@ -201,6 +241,7 @@
         <div class="pill-row">
           <a href="#photo-panel">Frame</a>
           <a href="#video-panel">Clip</a>
+          <a href="#wish-panel">Wish</a>
           <button id="burst-btn" type="button">Petal Burst</button>
           <button id="rain-btn" type="button">Rain: ON</button>
         </div>
@@ -228,7 +269,17 @@
       </div>
       <p class="video-caption">this was the day jab hum jhoole pr baithe the and i was literally stunned by your beauty actually mai thode derr aur aapko ghuurta to mera crush aajata appke uprr huhhhhhhh</p>
       <div id="clip-status" class="status"></div>
-      <div class="sign">— Odii</div>
+    </section>
+
+    <section id="wish-panel" class="panel cosy-panel">
+      <span class="cosy-tag">Little Cosy Note · 2027</span>
+      <h2 class="panel-title">One Last Wish For You</h2>
+      <p class="cosy-note">happiesttt new year jappuuuuuu 🫶
+sachi bolu to 2026 ne bahut kuch diya, par tumhare saath jo ye chhoti chhoti random baatein aur woh jhoole wala din tha na, woh sach me alag hi comfort tha.
+
+bas yahi wish hai ki 2027 tumhare liye ekdum soft, peaceful aur warm ho—jahan zyada stress na ho, neend poori mile, favourite khana time pe mile, aur woh sab kuch mile jo tum dil se maangti ho. hamesha aise hi cute bunny bear ban ke smile karti rehna, kyunki tumhari vibe hi din accha kar deti hai kikiki ✨</p>
+      <div class="cosy-sign">hamesha tumhara new friend, Odii</div>
+      <div class="tiny-hearts">♡ ♡ ♡</div>
     </section>
   </main>
 
