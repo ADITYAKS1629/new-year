@@ -3,39 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027 ✨</title>
+  <title>Happy New Year 2027</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ffe4ec 0%, #ffb6c1 45%, #ffd1dc 100%);
+      background: linear-gradient(135deg, #ffe4ec 0%, #ffb6c1 48%, #ffd1dc 100%);
       color: #4a2030;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Falling Heart Petals Container */
     #petals-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       pointer-events: none;
       z-index: 1;
       overflow: hidden;
     }
-
     .petal {
       position: absolute;
       top: -10vh;
@@ -43,220 +30,183 @@
       animation: fall linear infinite;
       opacity: 0.85;
     }
-
     @keyframes fall {
-      0% {
-        transform: translateY(-10vh) translateX(0) rotate(0deg);
-        opacity: 0.9;
-      }
-      50% {
-        transform: translateY(50vh) translateX(25px) rotate(180deg);
-      }
-      100% {
-        transform: translateY(110vh) translateX(-20px) rotate(360deg);
-        opacity: 0.2;
-      }
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0.9; }
+      50% { transform: translateY(50vh) translateX(25px) rotate(180deg); }
+      100% { transform: translateY(110vh) translateX(-20px) rotate(360deg); opacity: 0.2; }
     }
 
-    /* Main Content Wrapper */
-    .content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
+    .content { position: relative; z-index: 2; }
 
-    /* Section 1: Hero Screen */
     .hero {
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 20px;
+      padding: 24px;
     }
-
     .hero h1 {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(3.5rem, 10vw, 6.5rem);
       color: #b01e56;
-      text-shadow: 0 4px 20px rgba(255, 255, 255, 0.9), 0 0 35px rgba(255, 105, 180, 0.5);
-      line-height: 1.2;
+      text-shadow: 0 4px 20px rgba(255,255,255,0.9), 0 0 35px rgba(255,105,180,0.45);
       margin-bottom: 10px;
     }
+    .hero p { font-size: clamp(1rem, 3vw, 1.25rem); color: #7a2946; margin-bottom: 28px; }
 
-    .hero p {
-      font-size: clamp(1rem, 3vw, 1.3rem);
-      color: #7a2946;
-      font-weight: 400;
-      margin-bottom: 40px;
-    }
-
-    .scroll-btn {
-      display: inline-block;
-      padding: 12px 28px;
-      background: rgba(255, 255, 255, 0.7);
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .nav-links a {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.75);
       color: #b01e56;
       text-decoration: none;
-      border-radius: 30px;
+      border-radius: 999px;
       font-weight: 500;
-      box-shadow: 0 8px 20px rgba(176, 30, 86, 0.15);
-      backdrop-filter: blur(8px);
-      animation: bounce 2s infinite;
+      font-size: 0.92rem;
     }
 
-    @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-10px); }
-      60% { transform: translateY(-5px); }
-    }
-
-    /* Glassmorphism Card Style */
-    .section {
-      padding: 60px 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
+    .section { padding: 48px 20px; display: flex; justify-content: center; }
     .glass-card {
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255,255,255,0.68);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255,255,255,0.9);
       border-radius: 24px;
       padding: 32px;
       max-width: 900px;
       width: 100%;
-      box-shadow: 0 15px 35px rgba(176, 30, 86, 0.12);
+      box-shadow: 0 15px 35px rgba(176,30,86,0.12);
     }
 
-    /* Section 2: Photo + Text Split */
     .photo-layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 30px;
+      gap: 28px;
       align-items: center;
     }
-
     .photo-box img {
       width: 100%;
-      max-height: 450px;
+      max-height: 440px;
       object-fit: cover;
       border-radius: 18px;
-      box-shadow: 0 10px 25px rgba(176, 30, 86, 0.2);
       border: 4px solid #fff;
     }
-
-    .text-box h2 {
+    h2 {
       font-family: 'Great Vibes', cursive;
       font-size: 2.6rem;
       color: #b01e56;
       margin-bottom: 12px;
     }
+    .text-box p { font-size: 1rem; line-height: 1.75; }
 
-    .text-box p {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: #542234;
-    }
-
-    /* Section 3: Video Card */
-    .video-card {
-      text-align: center;
-      max-width: 720px;
-    }
-
-    .video-card h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.6rem;
-      color: #b01e56;
-      margin-bottom: 18px;
-    }
-
+    .video-card, .note-card { max-width: 780px; text-align: center; }
     .video-card video {
       width: 100%;
       max-height: 500px;
       border-radius: 18px;
       border: 4px solid #fff;
-      box-shadow: 0 10px 25px rgba(176, 30, 86, 0.2);
-      background: #000;
+      background: #1b0d14;
     }
-
-    /* Section 4: Long Paragraph Note */
-    .note-card {
-      max-width: 780px;
-      text-align: center;
-    }
-
-    .note-card h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3rem;
-      color: #b01e56;
-      margin-bottom: 20px;
+    .video-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #7a2946;
     }
 
     .note-card p {
       font-size: 1.05rem;
       line-height: 1.9;
-      color: #4a2030;
       text-align: left;
       white-space: pre-line;
     }
-
     .signature {
-      margin-top: 25px;
+      margin-top: 22px;
       text-align: right;
       font-family: 'Great Vibes', cursive;
       font-size: 2.2rem;
       color: #b01e56;
     }
 
-    footer {
-      text-align: center;
-      padding: 30px 20px 50px;
-      font-size: 0.9rem;
-      color: #8a3555;
-    }
+    footer { text-align: center; padding: 28px 20px 52px; color: #8a3555; font-size: 0.9rem; }
 
-    /* Mobile Responsive */
     @media (max-width: 768px) {
-      .photo-layout {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .glass-card {
-        padding: 22px;
-      }
-      .note-card p {
-        text-align: center;
-      }
+      .photo-layout { grid-template-columns: 1fr; text-align: center; }
+      .note-card p { text-align: center; }
+      .glass-card { padding: 22px; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Falling Heart Petals -->
   <div id="petals-container"></div>
 
   <div class="content">
-    <!-- Hero Section -->
     <section class="hero">
       <h1>Happy New Year 2027</h1>
-      <p>Here is to another year of chaos, laughs & good memories ✨</p>
-      <a href="#memory" class="scroll-btn">Scroll Down 💖</a>
+      <p>Here is to another year of chaos, laughs &amp; good memories</p>
+      <div class="nav-links">
+        <a href="#memory">Photo</a>
+        <a href="#video-sec">Video</a>
+        <a href="#note-sec">Note</a>
+      </div>
     </section>
 
-    <!-- Photo + Side Text Section -->
     <section id="memory" class="section">
       <div class="glass-card photo-layout">
         <div class="photo-box">
-          <!-- Replace 'photo.jpg' with your actual photo file name -->
           <img src="photo.jpg" alt="Special Memory" />
         </div>
         <div class="text-box">
           <h2>One Favorite Frame</h2>
-          <p>
-            <!-- Edit this text for her -->
-            Yahan apna chhota sa caption ya memory likh do jo tum uski is photo ke baare mein kehna chahte ho. Keep it raw and real!
-          </p>
+          <p>Yahan apna chhota sa caption ya memory likh do jo tum uski is photo ke baare mein kehna chahte ho.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="video-sec" class="section">
+      <div class="glass-card video-card">
+        <h2>A Little Throwback</h2>
+        <video controls playsinline preload="metadata" onerror="document.getElementById('vid-err').style.display='block'">
+          <source src="video.mp4" type="video/mp4" />
+        </video>
+        <p id="vid-err" class="video-note" style="display:none;">
+          Video play nahi ho pa rahi—GitHub par <code>video.mp4</code> ko H.264 MP4 mein re-export karke dobara upload karo.
+        </p>
+      </div>
+    </section>
+
+    <section id="note-sec" class="section">
+      <div class="glass-card note-card">
+        <h2>For You, In 2027</h2>
+        <p>Happy New Year! Ye saal jaate-jaate kaafi kuch sikhaya, par sabse acchi cheez jo is saal rahi wo tumhari dosti aur woh random baatein thi jo din bana deti thi.
+
+I hope 2027 brings you endless peace, crazy good memories, aur wo sab kuch jo tum deserve karti ho.</p>
+        <div class="signature">- Odii</div>
+      </div>
+    </section>
+
+    <footer>Made with love for 2027</footer>
+  </div>
+
+  <script>
+    const container = document.getElementById('petals-container');
+    const symbols = ['💖', '💗', '🌸', '💕', '🩷', '🌺'];
+
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.fontSize = (Math.random() * 16 + 14) + 'px';
+      const duration = Math.random() * 6 + 6;
+      petal.style.animationDuration = duration + 's';
+      petal.style.animationDelay = Math.random() * 2 + 's';
+      container.appendChild(petal);
+      setTimeout(() => petal.remove(), (duration + 2) * 1000);
+    }
+
+    for (let i = 0; i < 18; i++) setTimeout(createPetal, i * 250);
+    setInterval(createPetal, 450);
+  </script>
+</body>
+</html>
