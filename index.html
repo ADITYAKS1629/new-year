@@ -11,7 +11,7 @@
       --bg-b: #ffbfd4;
       --ink: #3c1526;
       --rose: #b81d5c;
-      --card: rgba(255, 250, 252, 0.78);
+      --card: rgba(255, 250, 252, 0.82);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +41,7 @@
     }
 
     .hero {
-      min-height: 94vh;
+      min-height: 92vh;
       display: grid;
       place-items: center;
       text-align: center;
@@ -99,16 +99,14 @@
       margin-top: 28px;
       background: var(--card);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.94);
       border-radius: 26px;
       padding: 28px;
       box-shadow: 0 18px 40px rgba(130, 22, 66, 0.1);
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      opacity: 1;
+      transform: none;
     }
-
-    .panel.show { opacity: 1; transform: translateY(0); }
 
     .split {
       display: flex;
@@ -169,15 +167,13 @@
       color: var(--ink);
     }
 
-    /* Cosy Final Wish Page */
     .cosy-panel {
       margin-top: 34px;
-      background: linear-gradient(155deg, rgba(255, 250, 245, 0.92), rgba(255, 232, 241, 0.9));
-      border: 2px dashed rgba(184, 29, 92, 0.3);
+      background: linear-gradient(155deg, rgba(255, 250, 245, 0.94), rgba(255, 232, 241, 0.92));
+      border: 2px dashed rgba(184, 29, 92, 0.32);
       border-radius: 30px;
       padding: 40px 30px;
       text-align: center;
-      position: relative;
       box-shadow: 0 22px 46px rgba(130, 22, 66, 0.12);
     }
 
@@ -226,6 +222,10 @@
       color: var(--rose);
       font-size: 0.88rem;
       display: none;
+    }
+
+    @media (max-width: 600px) {
+      .panel, .cosy-panel { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -284,28 +284,11 @@ bas yahi wish hai ki 2027 tumhare liye ekdum soft, peaceful aur warm ho—jahan 
   </main>
 
   <script>
-    const panels = document.querySelectorAll('.panel');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('show'); });
-    }, { threshold: 0.12 });
-    panels.forEach((p) => io.observe(p));
-    setTimeout(() => panels.forEach((p) => p.classList.add('show')), 1100);
-
     const clip = document.getElementById('clip');
     const statusEl = document.getElementById('clip-status');
-    async function checkVideo() {
-      try {
-        const res = await fetch('video.mp4', { cache: 'no-store' });
-        if (!res.ok) {
-          statusEl.style.display = 'block';
-          statusEl.textContent = `video.mp4 fetch failed (HTTP ${res.status}). Check exact file name in repo root.`;
-        }
-      } catch (_) {}
-    }
-    checkVideo();
     clip.addEventListener('error', () => {
       statusEl.style.display = 'block';
-      statusEl.textContent = 'Browser could not decode video.mp4 — re-export as H.264 MP4 (AAC audio) and re-upload.';
+      statusEl.textContent = 'video.mp4 load nahi hua—file name aur H.264 MP4 format check karo.';
     });
 
     const canvas = document.getElementById('petals');
